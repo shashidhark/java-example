@@ -8,13 +8,16 @@ public class CollectionClassesDemo {
         arrayList.add("Java");
         arrayList.add("Python");
         arrayList.add("C++");
+        //[Java, Python, C++]
         arrayList.add(1, "Go");                 // insert at index 1
+        //[Java, "Go", Python, C++]
         System.out.println("ArrayList: " + arrayList);
         System.out.println("get(1): " + arrayList.get(1));
         System.out.println("size(): " + arrayList.size());
         System.out.println("contains(\"Java\"): " + arrayList.contains("Java"));
         System.out.println("indexOf(\"C++\"): " + arrayList.indexOf("C++"));
         arrayList.set(0, "JavaSE");             // replace element at index 0
+        //[JavaSE, "Go", Python, C++]
         System.out.println("After set(0, \"JavaSE\"): " + arrayList);
         arrayList.remove("Go");                 // remove by value
         System.out.println("After remove(\"Go\"): " + arrayList);
@@ -96,9 +99,10 @@ public class CollectionClassesDemo {
 
         Iterator<String> it = arrayList.iterator();
         while (it.hasNext()) {
-            if (it.next().equals("Python")) {
-                it.remove(); // Prevents ConcurrentModificationException
-            }
+            System.out.println(">>>>" + it.next());
+            //if (it.next().equals("Python")) {
+            //    it.remove(); // Prevents ConcurrentModificationException
+            //}
         }
         System.out.println("ArrayList after Iterator removal: " + arrayList);
 
