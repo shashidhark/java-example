@@ -11,7 +11,6 @@ class CreditCardPayment implements Payment {
         this.cardNumber = cardNumber;
     }
 
-    @Override
     public void makePayment(double amount) {
         System.out.println("Processing Credit Card payment of ₹" + amount 
                 + " using card ending in " + cardNumber.substring(cardNumber.length() - 4) + ".");
